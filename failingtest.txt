@@ -1,0 +1,49 @@
+tests\test_p2_real_nodes.py:90: in test_thin_bank_statement_gives_low_confidence
+    assert state["extraction_status"] == "low_confidence"
+E   AssertionError: assert 'complete' == 'low_confidence'
+E
+E     - low_confidence
+E     + complete
+----------------------------------------------------------------------------------------------------------- Captured stdout call -----------------------------------------------------------------------------------------------------------
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=validate_intake | status=ok | node_executed | detail='valid=True missing_fields=0 missing_documents=0'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=extract_documents | status=ok | node_executed | detail='status=complete confidence=0.7500'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=affordability_analysis | status=ok | node_executed | detail='status=pass dti=0.3201'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=credit_history_analysis | status=ok | node_executed | detail='status=clean points=97'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=merge_evidence | status=ok | node_executed | detail='complete=True failed=[] missing=[] conflicts=0'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=risk_scorer | status=ok | node_executed | detail='score=16 band=LOW'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=risk_router | status=ok | node_executed | detail='route=AUTO_RECOMMENDATION'
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=auto_recommendation | status=ok | node_executed
+2026-12-21T12:05:43+00:00 | run=b5afa18b | applicant=APP007 | node=package_output | status=ok | node_executed | detail='outcome=auto_recommendation'
+------------------------------------------------------------------------------------------------------------ Captured log call -------------------------------------------------------------------------------------------------------------
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+INFO     f1:logging_config.py:121 node_executed
+_________________________________________________________________________________________ test_missing_bank_statement_is_partial_with_income_only __________________________________________________________________________________________
+tests\test_p2_real_nodes.py:156: in test_missing_bank_statement_is_partial_with_income_only
+    assert out["extraction_status"] == "partial"
+E   AssertionError: assert 'low_confidence' == 'partial'
+E
+E     - partial
+E     + low_confidence
+----------------------------------------------------------------------------------------------------------- Captured stdout call -----------------------------------------------------------------------------------------------------------
+2026-12-21T12:05:43+00:00 | run=bf109ae8 | applicant=APP004 | node=extract_documents | status=ok | node_executed | detail='status=low_confidence confidence=0.6000'
+------------------------------------------------------------------------------------------------------------ Captured log call -------------------------------------------------------------------------------------------------------------
+INFO     f1:logging_config.py:121 node_executed
+========================================================================================================= short test summary info ==========================================================================================================
+FAILED tests/test_p2_real_nodes.py::test_low_risk_extracts_complete_evidence - AssertionError: assert Decimal('0.9000') == Decimal('1')
+ +  where Decimal('1') = Decimal('1')
+FAILED tests/test_p2_real_nodes.py::test_thin_bank_statement_gives_low_confidence - AssertionError: assert 'complete' == 'low_confidence'
+
+  - low_confidence
+  + complete
+FAILED tests/test_p2_real_nodes.py::test_missing_bank_statement_is_partial_with_income_only - AssertionError: assert 'low_confidence' == 'partial'
+
+  - partial
+  + low_confidence
+======================================================================================================= 3 failed, 16 passed in 1.65s ============================================================
